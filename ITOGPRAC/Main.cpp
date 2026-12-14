@@ -11,7 +11,7 @@ double v(double t)
 }
 
 
-void Differences(const double x[], const double y[], double f[][N]) {
+void Differences(double x[],double y[], double f[][N]) {
     for (int i = 0; i < N; i++)
     {
         f[i][0] = y[i];
@@ -25,15 +25,16 @@ void Differences(const double x[], const double y[], double f[][N]) {
     }
 }
 
-double newton(const double x[], const double coef[], double t) {
-    double res = coef[N - 1];
-    for (int i = N - 2; i >= 0; i--)
+double newton(double x[], double coef[], double t) {
+    double res = coef[0];              
+    double mult = 1.0;                  
+    for (int i = 1; i < N; i++)
     {
-        res = res * (t - x[i]) + coef[i];
+        mult *= (t - x[i - 1]);         
+        res += coef[i] * mult;          
     }
     return res;
 }
-
 void task1() {
     double x[N]{ 0, 1, 2, 3 };
     double y[N]{ 10, 25, 22, -5 };
